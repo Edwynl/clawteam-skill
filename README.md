@@ -1,6 +1,59 @@
 # Claude Code ClawTeam Skill
 
-A comprehensive Claude Code skill for multi-agent coordination using ClawTeam CLI.
+A comprehensive, production-ready Claude Code skill for multi-agent coordination using ClawTeam CLI.
+
+---
+
+## Original vs. Optimized Version
+
+| Aspect | Original CLI Docs | This Optimized Skill |
+|--------|------------------|---------------------|
+| **Content** | Basic command list | Complete usage guide with examples |
+| **Workflows** | Not provided | 6 detailed workflows with real scenarios |
+| **Trigger Conditions** | None | Full description field for Claude Code auto-activation |
+| **Error Prevention** | Scattered | Centralized "Important Notes" section |
+| **Cross-Platform** | Bash only | + Windows batch scripts |
+| **Installation** | Manual | One-click install.bat / install.sh |
+
+### Compatibility Fixes Applied
+
+| Issue | Original | Fixed |
+|-------|----------|-------|
+| **Windows tmux dependency** | Not mentioned | Added --backend subprocess fallback |
+| **Fresh machine onboarding** | Missing | Added clawteam profile doctor claude step |
+| **Profile vs Preset confusion** | Unclear | Explained: preset = template, profile = runtime config |
+| **Worktree isolation pitfalls** | Not documented | Added context conflict checks before merge |
+| **Message consumption** | Ambiguous | Explicit: receive is destructive, peek is not |
+| **Headless environment** | Not covered | Added --log-only flag for gource in CI |
+| **Claude Code permissions** | Not addressed | Documented --skip-permissions default |
+
+---
+
+## Typical Use Cases
+
+### 1. Complex Multi-Agent Tasks
+When a task is too large for one agent:
+```
+User: "Build me a complete SaaS platform"
+-> Claude Code spawns architect + backend + frontend agents
+-> Tasks created with dependency chains
+-> Leader monitors via board
+```
+
+### 2. Parallel Feature Development
+```
+Backend team: API endpoints
+Frontend team: UI components
+QA team: Integration tests
+```
+
+### 3. Cross-Repository Coordination
+```
+context conflicts -> prevent merge conflicts
+context inject -> share changes between worktrees
+```
+
+---
 
 ## Overview
 
@@ -17,32 +70,21 @@ This skill provides Claude Code with complete guidance for:
 ### Option 1: From GitHub (Recommended)
 
 ```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/clawteam-skill.git ~/.clawteam/skills/clawteam
-
-# Or create a symlink
-ln -s /path/to/clawteam-skill ~/.clawteam/skills/clawteam
+git clone https://github.com/Edwynl/clawteam-skill.git ~/.clawteam/skills/clawteam
 ```
 
 ### Option 2: Download ZIP
 
 1. Download the ZIP from GitHub releases
-2. Extract to `~/.clawteam/skills/clawteam/`
+2. Extract to ~/.clawteam/skills/clawteam/
 
 ### Option 3: Via Claude Code CLI
 
 ```bash
-npx skills add path/to/clawteam-skill -g -y
+npx skills add https://github.com/Edwynl/clawteam-skill -g -y
 ```
 
-## Usage
-
-The skill activates automatically when you:
-- Ask to "create a team", "spawn agents", "assign tasks"
-- Mention "clawteam", "multi-agent coordination"
-- Need to coordinate multiple agents for complex tasks
-
-### Quick Start
+## Quick Start
 
 ```bash
 # Install ClawTeam
@@ -71,42 +113,29 @@ clawteam board show my-project
 
 ```
 clawteam-skill/
-├── SKILL.md                      # Main skill file (auto-loaded by Claude Code)
+├── SKILL.md                      # Main skill file
 ├── README.md                     # This file
+├── install.sh                   # Linux/Mac installer
+├── install.bat                   # Windows installer
 ├── references/
-│   ├── cli-reference.md          # Complete CLI command reference
-│   └── workflows.md              # Common multi-agent workflows
-└── .git/                         # Git repository
+│   ├── cli-reference.md          # Complete CLI reference
+│   └── workflows.md              # Common workflows
+└── .git/
 ```
 
 ## Prerequisites
 
 - Python 3.10+
-- `tmux` (for default spawn backend)
+- tmux (for default spawn) or use --backend subprocess on Windows
 - A CLI coding agent (Claude Code, codex, gemini, etc.)
-- Git repository (for worktree isolation features)
-
-## Key Features
-
-| Feature | Description |
-|---------|-------------|
-| **Team Management** | Create teams, spawn agents, manage lifecycle |
-| **Task Board** | Kanban-style task management with dependencies |
-| **Inbox Messaging** | Point-to-point and broadcast messaging |
-| **Runtime Profiles** | Configurable AI provider settings |
-| **Git Integration** | Worktree isolation and context injection |
-| **Monitoring** | Live dashboards and activity visualization |
+- Git repository (for worktree isolation)
 
 ## Documentation
 
-- [SKILL.md](SKILL.md) - Main skill file with quick reference
-- [references/cli-reference.md](references/cli-reference.md) - Complete CLI reference
-- [references/workflows.md](references/workflows.md) - Common workflows and patterns
+- SKILL.md - Main skill file with quick reference
+- references/cli-reference.md - Complete CLI reference
+- references/workflows.md - Common workflows and patterns
 
 ## License
 
 MIT
-
-## Contributing
-
-Contributions welcome! Please open issues or pull requests.
